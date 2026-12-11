@@ -1,4 +1,8 @@
 {
+    "versions": {
+        "dbx": "3.0.0",
+        "vscode": "3.0.0"
+    },
     "files": [
         ".github/workflows/changelog.yml",
         ".github/workflows/ci.yml",
@@ -6,10 +10,19 @@
         ".github/workflows/nuget.yml",
         ".github/workflows/release.yml",
         ".github/workflows/sync.yml",
-        ".husky/commit-msg",
-        ".vscode/extensions.json",
-        ".vscode/settings.json",
+        ".vite-hooks/commit-msg",
         "commitlint.config.mjs",
-        "package.json"
-    ]
+        "vite.config.ts"
+    ],
+    "origins": {
+        ".github/workflows/changelog.yml": "created",
+        ".github/workflows/ci.yml": "created",
+        ".github/workflows/issues.yml": "created",
+        ".github/workflows/nuget.yml": "created",
+        ".github/workflows/release.yml": "created",
+        ".github/workflows/sync.yml": "created",
+        ".vite-hooks/commit-msg": "created",
+        "commitlint.config.mjs": "created",
+        "vite.config.ts": "adopted"
+    }
 }

@@ -10,30 +10,24 @@
         "url": "git+https://github.com/tochiResources/errors.git"
     },
     "scripts": {
-        "build": "tsdown --config-loader unrun",
+        "build": "vp pack",
         "format": "dbx fmt",
         "lint": "dbx lint --fix",
         "check": "dbx check",
-        "test": "vitest run",
+        "test": "vp test",
         "typecheck": "tsc -p tsconfig.build.json --noEmit",
         "dbx": "dbx",
-        "commitlint": "commitlint",
-        "prepare": "husky"
+        "commitlint": "commitlint"
     },
     "devDependencies": {
         "@commitlint/cli": "^21.2.2",
         "@commitlint/config-conventional": "^21.2.2",
-        "@deltabox/toolchain": "^1.11.3",
+        "@deltabox/toolchain": "^3.0.0",
         "@types/node": "catalog:",
         "@typescript/native-preview": "catalog:",
-        "husky": "^9.1.7",
-        "tsdown": "catalog:",
         "tsx": "catalog:",
         "typescript": "catalog:",
-        "unrun": "^0.3.1",
-        "vite": "catalog:",
-        "vite-plus": "^1.2.0",
-        "vitest": "catalog:"
+        "vite-plus": "^1.9.0"
     },
     "publishConfig": {
         "access": "public"
