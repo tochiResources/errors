@@ -1,4 +1,6 @@
 {
+    "deltabox.toolchain.enabled": true,
+    "biome.enabled": false,
     "conventionalCommits.autoCommit": false,
     "conventionalCommits.gitmoji": false,
     "git.postCommitCommand": "none"
