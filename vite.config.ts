@@ -14,8 +14,6 @@ export default defineConfig({
                     scope: '@tochii',
                     author: 'T0chi',
                     license: 'MIT',
-                    description:
-                        'Shared typed errors and stable error codes used in official tochiResources proejcts.',
                     repo: 'https://github.com/tochiResources/errors',
                     nodeVersion: '22',
                     packageManager: 'yarn',
