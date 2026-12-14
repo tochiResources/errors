@@ -119,7 +119,7 @@ export default defineConfig({
                                         run: [
                                             'gh release create "v${{ steps.release.outputs.version }}" \\',
                                             '  --title "v${{ steps.release.outputs.version }}" \\',
-                                            '  --notes-file RELEASE_NOTES.md \\',
+                                            '  --notes-file RELEASE_NOTES.md',
                                         ].join('\n'),
                                     },
                                     {

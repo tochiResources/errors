@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.1.13 (December 2026)
+## 0.1.14 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Release
+- Remove trailing backslash from `gh release create` ([#58d224e](https://github.com/tochiResources/errors/commit/58d224e) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.1.13 (December 2026)
 
 <details>
 <summary>Refactors</summary>
@@ -39,9 +52,6 @@
   - `unrun` `^0.3.1`
   - `vite` `^8.3.0`
   - `vitest` `^5.0.0`
-
-<!-- release:end -->
-
 
 ## 0.1.12 (October 2026)
 
