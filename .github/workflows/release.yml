@@ -65,7 +65,7 @@ jobs:
         run: |-
           gh release create "v${{ steps.release.outputs.version }}" \
             --title "v${{ steps.release.outputs.version }}" \
-            --notes-file RELEASE_NOTES.md \
+            --notes-file RELEASE_NOTES.md
       - name: Upgrade npm for trusted publishing
         if: steps.release.outputs.skip == 'false'
         run: npm install -g npm@^11.15.1
