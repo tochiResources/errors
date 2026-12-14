@@ -1,14 +1,52 @@
 # Changelog
 
-## 0.1.12 (October 2026)
+## 0.1.13 (December 2026)
 
 <!-- release:start -->
 
-### Chores
-- Update `README.md` ([#159cae2](https://github.com/tochiResources/errors/commit/159cae2) by [T0chi](https://github.com/T0chi))
+<details>
+<summary>Refactors</summary>
+
+#### Ci
+- Migrate to dbx Vite plugin mode with `@deltabox/toolchain` `3.1.6` ([#93cf121](https://github.com/tochiResources/errors/commit/93cf121) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+- Removed unnecessary option in `vite.config.ts` ([#c18a431](https://github.com/tochiResources/errors/commit/c18a431) by [T0chi](https://github.com/T0chi))
+
+#### Deps
+- Update `@deltabox/toolchain` to `^3.1.7` ([#dea6f93](https://github.com/tochiResources/errors/commit/dea6f93) by [T0chi](https://github.com/T0chi))
+- Bump `typescript` to `^7.0.2` ([#f1b5100](https://github.com/tochiResources/errors/commit/f1b5100) by [T0chi](https://github.com/T0chi))
+- Migrate to @deltabox/toolchain v3 ([#0ca05af](https://github.com/tochiResources/errors/commit/0ca05af) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+### Package changes
+
+#### Updated
+- `@tochii/errors`
+  - `@deltabox/toolchain` `^1.11.3` → `^3.1.7`
+  - `typescript` `^6.0.3` → `^7.0.2`
+  - `vite-plus` `^1.2.0` → `^1.9.0`
+
+#### Removed
+- `@tochii/errors`
+  - `husky` `^9.1.7`
+  - `tsdown` `^0.23.0`
+  - `unrun` `^0.3.1`
+  - `vite` `^8.3.0`
+  - `vitest` `^5.0.0`
 
 <!-- release:end -->
 
+
+## 0.1.12 (October 2026)
+
+### Chores
+- Update `README.md` ([#159cae2](https://github.com/tochiResources/errors/commit/159cae2) by [T0chi](https://github.com/T0chi))
 
 ## 0.1.11 (October 2026)
 
