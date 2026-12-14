@@ -40,6 +40,9 @@ Thumbs.db
 *.tmp
 *.temp
 
+# Vite+ hook dispatcher
+.vite-hooks/_/
+
 # @deltabox/toolchain (generated state; keep only the manifest)
 .dbx/*
 !.dbx/toolchain

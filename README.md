@@ -90,7 +90,7 @@ catch (TochiResException error)
 
 ### Requirements
 
-- **Node.js** 22.5+
+- **Node.js** ^22.22.1, ^24.11.0, or >=26.0.0
 - **Yarn** 4
 - **.NET SDK** 8+ (10.x is used in CI for the C# package)
 

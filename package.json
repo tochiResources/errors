@@ -1,6 +1,6 @@
 {
     "name": "@tochii/errors",
-    "version": "0.1.12",
+    "version": "0.1.13",
     "description": "Shared typed errors and stable error codes used in official tochiResources proejcts.",
     "license": "MIT",
     "author": "T0chi",
@@ -10,30 +10,24 @@
         "url": "git+https://github.com/tochiResources/errors.git"
     },
     "scripts": {
-        "build": "tsdown --config-loader unrun",
-        "format": "dbx fmt",
+        "build": "dbx run build:root",
+        "fmt": "dbx fmt",
         "lint": "dbx lint --fix",
         "check": "dbx check",
-        "test": "vitest run",
-        "typecheck": "tsc -p tsconfig.build.json --noEmit",
+        "test": "dbx run test:root",
+        "typecheck": "dbx run typecheck:root",
         "dbx": "dbx",
-        "commitlint": "commitlint",
-        "prepare": "husky"
+        "commitlint": "commitlint"
     },
     "devDependencies": {
         "@commitlint/cli": "^21.2.2",
         "@commitlint/config-conventional": "^21.2.2",
-        "@deltabox/toolchain": "^1.11.3",
+        "@deltabox/toolchain": "^3.1.7",
         "@types/node": "catalog:",
         "@typescript/native-preview": "catalog:",
-        "husky": "^9.1.7",
-        "tsdown": "catalog:",
         "tsx": "catalog:",
         "typescript": "catalog:",
-        "unrun": "^0.3.1",
-        "vite": "catalog:",
-        "vite-plus": "^1.2.0",
-        "vitest": "catalog:"
+        "vite-plus": "^1.9.0"
     },
     "publishConfig": {
         "access": "public"
