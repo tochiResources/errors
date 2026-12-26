@@ -1,8 +1,29 @@
 # Changelog
 
-## 0.1.18 (December 2026)
+## 0.1.19 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>CI</summary>
+
+- Give NuGet Dependabot updates a `chore(deps)` commit prefix ([#e53fd60](https://github.com/tochiResources/errors/commit/e53fd60) by [T0chi](https://github.com/T0chi))
+- Update `setup-vp` and the actions used by `nuget.yml` ([#91f915d](https://github.com/tochiResources/errors/commit/91f915d) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+#### Deps
+- Update `node-gyp` to 13.2.0 so `tar` resolves to 8.x ([#fcf9eb4](https://github.com/tochiResources/errors/commit/fcf9eb4) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.1.18 (December 2026)
 
 <details>
 <summary>Chores</summary>
@@ -11,9 +32,6 @@
 - Bump `Microsoft.SourceLink.GitHub` to 11.0.101 ([#13](https://github.com/tochiResources/errors/issues/13)) ([#e5fc173](https://github.com/tochiResources/errors/commit/e5fc173) by [dependabot[bot]](https://github.com/apps/dependabot))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.1.17 (December 2026)
 
