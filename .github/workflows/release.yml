@@ -18,6 +18,8 @@ jobs:
     if: "(github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !startsWith(github.event.head_commit.message, 'chore: version packages ') && !startsWith(github.event.head_commit.message, 'release: ')"
     env:
       GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+    outputs:
+      publish: "${{ steps.release_pr.outputs.publish }}"
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -30,20 +32,36 @@ jobs:
           node-version: "22"
           cache: true
       - name: Open release PR
+        id: release_pr
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
         run: |-
           set -euo pipefail
           version="$(node -p "require('./package.json').version")"
           branch="release/$version"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "$version is already versioned on this branch; no release PR needed."
+            if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+              git fetch --quiet origin "$branch"
+              if git merge-base --is-ancestor FETCH_HEAD HEAD; then
+                git push origin --delete "$branch" || true
+              fi
+            fi
+            tag="v$version"
+            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+              echo "$tag is already released; nothing to publish."; exit 0
+            fi
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
             echo "Release PR already open for $version."; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add -A
-          git commit -m "chore: version packages ($version)" || true
+          git commit -m "chore: version packages ($version)"
           git push origin "$branch"
           notes="$(yarn dbx changelog --release-body "$version")"
           [ -n "$notes" ] || notes="Release $version"
@@ -51,7 +69,8 @@ jobs:
   publish:
     name: publish
     runs-on: ubuntu-latest
-    if: "github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'chore: version packages') || contains(github.event.head_commit.message, 'release:')"
+    needs: create-release-pr
+    if: "!cancelled() && needs.create-release-pr.result != 'failure' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'chore: version packages') || contains(github.event.head_commit.message, 'release:') || needs.create-release-pr.outputs.publish == 'true')"
     environment: release
     steps:
       - name: Checkout
