@@ -1,8 +1,50 @@
 # Changelog
 
-## 0.1.15 (December 2026)
+## 0.1.16 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Chores</summary>
+
+#### Deps
+<ul>
+<li>
+<details>
+<summary>Bump the security-updates group across 1 directory with 3 updates ([#14](https://github.com/tochiResources/errors/issues/14)) (<a href="https://github.com/tochiResources/errors/commit/1a30fd1a719a5663697c350b5d8e19f57b607544">#1a30fd1</a> by <a href="https://github.com/dependabot">dependabot</a>)</summary>
+
+- Bumps the security-updates group with 3 updates in the / directory: [es-toolkit](https://github.com/toss/es-toolkit), [fast-uri](https://github.com/fastify/fast-uri) and [undici](https://github.com/nodejs/undici).
+- Updates `es-toolkit` from 1.52.0 to 1.54.0
+- [Release notes](https://github.com/toss/es-toolkit/releases)
+- [Changelog](https://github.com/toss/es-toolkit/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/toss/es-toolkit/compare/v1.52.0...v1.54.0)
+- Updates `fast-uri` from 3.1.8 to 3.1.9
+- [Release notes](https://github.com/fastify/fast-uri/releases)
+- [Commits](https://github.com/fastify/fast-uri/compare/v3.1.8...v3.1.9)
+- Updates `undici` from 8.11.2 to 8.14.1
+- [Release notes](https://github.com/nodejs/undici/releases)
+- [Commits](https://github.com/nodejs/undici/compare/v8.11.2...v8.14.1)
+- --- updated-dependencies:
+- dependency-name: es-toolkit dependency-version: 1.54.0 dependency-type: indirect dependency-group: security-updates
+- dependency-name: fast-uri dependency-version: 3.1.9 dependency-type: indirect dependency-group: security-updates
+- dependency-name: undici dependency-version: 8.14.1 dependency-type: indirect dependency-group: security-updates ...
+- **Signed-off-by:** dependabot[bot] <support@github.com>
+- **Co-authored-by:** dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+</details>
+</li>
+</ul>
+
+</details>
+
+### New contributors
+- [dependabot](https://github.com/dependabot)
+  - Bump the security-updates group across 1 directory with 3 updates ([#14](https://github.com/tochiResources/errors/issues/14)) ([#1a30fd1](https://github.com/tochiResources/errors/commit/1a30fd1))
+
+<!-- release:end -->
+
+
+## 0.1.15 (December 2026)
 
 <details>
 <summary>Documentation</summary>
@@ -37,9 +79,6 @@
 - `@tochii/errors`
   - `@deltabox/toolchain` `^3.1.7` → `^3.4.3`
   - `vite-plus` `^1.9.0` → `^1.12.0`
-
-<!-- release:end -->
-
 
 ## 0.1.14 (December 2026)
 
