@@ -1,8 +1,27 @@
 # Changelog
 
-## 0.1.19 (December 2026)
+## 0.1.20 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Chores</summary>
+
+#### Deps
+- Update `@deltabox/toolchain` to `^3.4.5` ([#54e9daa](https://github.com/tochiResources/errors/commit/54e9daa) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+### Package changes
+
+#### Updated
+- `@tochii/errors`
+  - `@deltabox/toolchain` `^3.4.3` → `^3.4.5`
+
+<!-- release:end -->
+
+
+## 0.1.19 (December 2026)
 
 <details>
 <summary>CI</summary>
@@ -19,9 +38,6 @@
 - Update `node-gyp` to 13.2.0 so `tar` resolves to 8.x ([#fcf9eb4](https://github.com/tochiResources/errors/commit/fcf9eb4) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.1.18 (December 2026)
 
