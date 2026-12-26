@@ -1,8 +1,47 @@
 # Changelog
 
-## 0.1.14 (December 2026)
+## 0.1.15 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Documentation</summary>
+
+- Render `CHANGELOG.md` sections as collapsible blocks ([#733a361](https://github.com/tochiResources/errors/commit/733a361) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>CI</summary>
+
+- Add managed Dependabot for `github-actions`, `npm` and `nuget` ([#0f9b139](https://github.com/tochiResources/errors/commit/0f9b139) by [T0chi](https://github.com/T0chi))
+
+#### Release
+- Use the managed `npm` and GitHub release presets ([#7144ade](https://github.com/tochiResources/errors/commit/7144ade) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+- Declare oxc `fmt`/`lint` at the top level with `viteFmt`/`viteLint` ([#6af5a34](https://github.com/tochiResources/errors/commit/6af5a34) by [T0chi](https://github.com/T0chi))
+
+#### Deps
+- Update `@deltabox/toolchain` to `^3.4.3` and `vite-plus` to `^1.12.0` ([#4278a11](https://github.com/tochiResources/errors/commit/4278a11) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+### Package changes
+
+#### Updated
+- `@tochii/errors`
+  - `@deltabox/toolchain` `^3.1.7` → `^3.4.3`
+  - `vite-plus` `^1.9.0` → `^1.12.0`
+
+<!-- release:end -->
+
+
+## 0.1.14 (December 2026)
 
 <details>
 <summary>Bug fixes</summary>
@@ -11,9 +50,6 @@
 - Remove trailing backslash from `gh release create` ([#58d224e](https://github.com/tochiResources/errors/commit/58d224e) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.1.13 (December 2026)
 
@@ -53,7 +89,6 @@
   - `vite` `^8.3.0`
   - `vitest` `^5.0.0`
 
-
 ## 0.1.12 (October 2026)
 
 <details>
@@ -62,7 +97,6 @@
 - Update `README.md` ([#159cae2](https://github.com/tochiResources/errors/commit/159cae2) by [T0chi](https://github.com/T0chi))
 
 </details>
-
 
 ## 0.1.11 (October 2026)
 
@@ -81,7 +115,6 @@
 
 </details>
 
-
 ## 0.1.10 (October 2026)
 
 <details>
@@ -91,7 +124,6 @@
 
 </details>
 
-
 ## 0.1.9 (October 2026)
 
 <details>
@@ -100,7 +132,6 @@
 - Update `nuget.yml` ([#a6100d3](https://github.com/tochiResources/errors/commit/a6100d3) by [T0chi](https://github.com/T0chi))
 
 </details>
-
 
 ## 0.1.8 (October 2026)
 
@@ -112,7 +143,6 @@
 
 </details>
 
-
 ## 0.1.7 (October 2026)
 
 <details>
@@ -123,7 +153,6 @@
 
 </details>
 
-
 ## 0.1.6 (October 2026)
 
 <details>
@@ -132,7 +161,6 @@
 - Updated workflows ([#b1a1b89](https://github.com/tochiResources/errors/commit/b1a1b89) by [T0chi](https://github.com/T0chi))
 
 </details>
-
 
 ## 0.1.5 (October 2026)
 
@@ -143,7 +171,6 @@
 
 </details>
 
-
 ## 0.1.4 (October 2026)
 
 <details>
@@ -153,7 +180,6 @@
 
 </details>
 
-
 ## 0.1.3 (October 2026)
 
 <details>
@@ -162,7 +188,6 @@
 - Set package to public ([#a8428d3](https://github.com/tochiResources/errors/commit/a8428d3) by [T0chi](https://github.com/T0chi))
 
 </details>
-
 
 ## 0.1.2 (October 2026)
 
@@ -186,7 +211,6 @@
 - Initialize repository ([#e39bad5](https://github.com/tochiResources/errors/commit/e39bad5) by [T0chi](https://github.com/T0chi))
 
 </details>
-
 
 ## 0.1.1 (October 2026)
 
