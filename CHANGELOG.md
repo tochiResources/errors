@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.1.17 (December 2026)
+## 0.1.18 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Chores</summary>
+
+#### Deps
+- Bump `Microsoft.SourceLink.GitHub` to 11.0.101 ([#13](https://github.com/tochiResources/errors/issues/13)) ([#e5fc173](https://github.com/tochiResources/errors/commit/e5fc173) by [dependabot[bot]](https://github.com/apps/dependabot))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.1.17 (December 2026)
 
 <details>
 <summary>Chores</summary>
@@ -33,9 +46,6 @@
 </ul>
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.1.16 (December 2026)
 
