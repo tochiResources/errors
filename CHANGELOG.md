@@ -1,8 +1,43 @@
 # Changelog
 
-## 0.1.16 (December 2026)
+## 0.1.17 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Chores</summary>
+
+#### Deps-dev
+<ul>
+<li>
+<details>
+<summary>Bump the version-updates group with 2 updates ([#12](https://github.com/tochiResources/errors/issues/12)) (<a href="https://github.com/tochiResources/errors/commit/c04bb6e6ae78cc1d58384155c62942743203b0a9">#c04bb6e</a> by <a href="https://github.com/dependabot">dependabot</a>)</summary>
+
+- Bumps the version-updates group with 2 updates: [@commitlint/cli](https://github.com/conventional-changelog/commitlint/tree/HEAD/@commitlint/cli) and [@commitlint/config-conventional](https://github.com/conventional-changelog/commitlint/tree/HEAD/@commitlint/config-conventional).
+- Updates `@commitlint/cli` from 21.2.3 to 21.3.0
+- [Release notes](https://github.com/conventional-changelog/commitlint/releases)
+- [Changelog](https://github.com/conventional-changelog/commitlint/blob/master/@commitlint/cli/CHANGELOG.md)
+- [Commits](https://github.com/conventional-changelog/commitlint/commits/v21.3.0/@commitlint/cli)
+- Updates `@commitlint/config-conventional` from 21.2.3 to 21.3.0
+- [Release notes](https://github.com/conventional-changelog/commitlint/releases)
+- [Changelog](https://github.com/conventional-changelog/commitlint/blob/master/@commitlint/config-conventional/CHANGELOG.md)
+- [Commits](https://github.com/conventional-changelog/commitlint/commits/v21.3.0/@commitlint/config-conventional)
+- --- updated-dependencies:
+- dependency-name: "@commitlint/cli" dependency-version: 21.3.0 dependency-type: direct:development update-type: version-update:semver-minor dependency-group: version-updates
+- dependency-name: "@commitlint/config-conventional" dependency-version: 21.3.0 dependency-type: direct:development update-type: version-update:semver-minor dependency-group: version-updates ...
+- **Signed-off-by:** dependabot[bot] <support@github.com>
+- **Co-authored-by:** dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.1.16 (December 2026)
 
 <details>
 <summary>Chores</summary>
@@ -40,9 +75,6 @@
 ### New contributors
 - [dependabot](https://github.com/dependabot)
   - Bump the security-updates group across 1 directory with 3 updates ([#14](https://github.com/tochiResources/errors/issues/14)) ([#1a30fd1](https://github.com/tochiResources/errors/commit/1a30fd1))
-
-<!-- release:end -->
-
 
 ## 0.1.15 (December 2026)
 
