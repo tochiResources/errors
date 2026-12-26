@@ -50,7 +50,12 @@ export default defineConfig({
                             { ecosystem: 'github-actions' },
                             { ecosystem: 'npm' },
                             // The C# package (`TochiRes.Errors`).
-                            { ecosystem: 'nuget', directory: '/csharp' },
+                            {
+                                ecosystem: 'nuget',
+                                directory: '/csharp',
+                                // NuGet PRs default to a plain `Bump ...` title, which fails commitlint.
+                                commitMessage: { prefix: 'chore', includeScope: true },
+                            },
                         ],
                         groups: {
                             'version-updates': {

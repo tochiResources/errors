@@ -34,3 +34,6 @@ updates:
       security-updates:
         applies-to: security-updates
         patterns: ["*"]
+    commit-message:
+      prefix: chore
+      include: scope
