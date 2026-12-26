@@ -1,5 +1,5 @@
 import { DEFAULT_FMT_IGNORE_PATTERNS, DEFAULT_LINT_IGNORE_PATTERNS } from '@deltabox/toolchain';
-import { dbx } from '@deltabox/toolchain/vite';
+import { dbx, viteFmt, viteLint } from '@deltabox/toolchain/vite';
 import { defineConfig } from 'vite-plus';
 
 const NUGET_WORKFLOW = ensureNugetReleaseWorkflow();
@@ -154,56 +154,54 @@ export default defineConfig({
                         nuget: NUGET_WORKFLOW,
                     },
                 },
-                fmt: {
-                    oxc: {
-                        tabWidth: 4,
-                        ignorePatterns: [
-                            ...DEFAULT_FMT_IGNORE_PATTERNS,
-                            '**/.generated/**',
-                            '**/generated/**',
-                            '*.json',
-                            '**/tsconfig*.json',
-                            '**/CHANGELOG.md',
-                        ],
-                        sortImports: {
-                            groups: [
-                                'builtin',
-                                'external',
-                                ['custom0', 'internal'],
-                                ['parent', 'sibling', 'index'],
-                            ],
-                            internalPattern: ['~/', '@/'],
-                            newlinesBetween: true,
-                            customGroups: [
-                                { groupName: 'custom0', elementNamePattern: ['@tochii/**'] },
-                            ],
-                        },
-                    },
-                },
-                lint: {
-                    oxc: {
-                        ignorePatterns: [
-                            ...DEFAULT_LINT_IGNORE_PATTERNS,
-                            '**/.generated/**',
-                            '**/generated/**',
-                        ],
-                        rules: {
-                            'typescript/no-empty-object-type': 'off',
-                            'typescript/no-useless-empty-export': 'off',
-                            'unicorn/no-static-only-class': 'off',
-                            'no-unused-vars': 'warn',
-                            'no-case-declarations': 'off',
-                            'typescript/no-non-null-assertion': 'off',
-                            'unicorn/prefer-node-protocol': 'off',
-                            'prefer-template': 'off',
-                            'no-return-assign': 'off',
-                            'typescript/no-explicit-any': 'off',
-                        },
-                    },
-                },
             },
         }),
     ],
+    fmt: viteFmt({
+        oxc: {
+            tabWidth: 4,
+            ignorePatterns: [
+                ...DEFAULT_FMT_IGNORE_PATTERNS,
+                '**/.generated/**',
+                '**/generated/**',
+                '*.json',
+                '**/tsconfig*.json',
+                '**/CHANGELOG.md',
+            ],
+            sortImports: {
+                groups: [
+                    'builtin',
+                    'external',
+                    ['custom0', 'internal'],
+                    ['parent', 'sibling', 'index'],
+                ],
+                internalPattern: ['~/', '@/'],
+                newlinesBetween: true,
+                customGroups: [{ groupName: 'custom0', elementNamePattern: ['@tochii/**'] }],
+            },
+        },
+    }),
+    lint: viteLint({
+        oxc: {
+            ignorePatterns: [
+                ...DEFAULT_LINT_IGNORE_PATTERNS,
+                '**/.generated/**',
+                '**/generated/**',
+            ],
+            rules: {
+                'typescript/no-empty-object-type': 'off',
+                'typescript/no-useless-empty-export': 'off',
+                'unicorn/no-static-only-class': 'off',
+                'no-unused-vars': 'warn',
+                'no-case-declarations': 'off',
+                'typescript/no-non-null-assertion': 'off',
+                'unicorn/prefer-node-protocol': 'off',
+                'prefer-template': 'off',
+                'no-return-assign': 'off',
+                'typescript/no-explicit-any': 'off',
+            },
+        },
+    }),
     resolve: { tsconfigPaths: true },
     pack: {
         entry: {
