@@ -4,8 +4,10 @@
         "vscode": "3.4.3"
     },
     "files": [
+        ".github/dependabot.yml",
         ".github/workflows/changelog.yml",
         ".github/workflows/ci.yml",
+        ".github/workflows/dependabot-security.yml",
         ".github/workflows/issues.yml",
         ".github/workflows/nuget.yml",
         ".github/workflows/release.yml",
@@ -14,8 +16,10 @@
         "commitlint.config.mjs"
     ],
     "origins": {
+        ".github/dependabot.yml": "created",
         ".github/workflows/changelog.yml": "created",
         ".github/workflows/ci.yml": "created",
+        ".github/workflows/dependabot-security.yml": "created",
         ".github/workflows/issues.yml": "created",
         ".github/workflows/nuget.yml": "created",
         ".github/workflows/release.yml": "created",

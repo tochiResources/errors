@@ -22,7 +22,7 @@ export default defineConfig({
                 changelog: {
                     vscode: true,
                     commitlint: {
-                        scopes: ['errors', 'ci', 'release', 'deps'],
+                        scopes: ['errors', 'ci', 'release', 'deps', 'deps-dev'],
                     },
                 },
                 ci: {
@@ -42,6 +42,25 @@ export default defineConfig({
                     },
                     changelog: {
                         branches: { dev: 'dev' },
+                    },
+                    dependabot: {
+                        updates: [
+                            { ecosystem: 'github-actions' },
+                            { ecosystem: 'npm' },
+                            // The C# package (`TochiRes.Errors`).
+                            { ecosystem: 'nuget', directory: '/csharp' },
+                        ],
+                        groups: {
+                            'version-updates': {
+                                'applies-to': 'version-updates',
+                                patterns: ['*'],
+                            },
+                        },
+                        security: {
+                            vulnerabilities: { severity: 'all' },
+                            pr: { strategy: 'grouped' },
+                            workflow: true,
+                        },
                     },
                     release: {
                         extra: {
