@@ -53,80 +53,157 @@
   - `vite` `^8.3.0`
   - `vitest` `^5.0.0`
 
+
 ## 0.1.12 (October 2026)
 
-### Chores
+<details>
+<summary>Chores</summary>
+
 - Update `README.md` ([#159cae2](https://github.com/tochiResources/errors/commit/159cae2) by [T0chi](https://github.com/T0chi))
+
+</details>
+
 
 ## 0.1.11 (October 2026)
 
-### Bug fixes
+<details>
+<summary>Bug fixes</summary>
+
 #### Ci
 - `nuget.yml` now triggers after `release.yml` ([#fb056ff](https://github.com/tochiResources/errors/commit/fb056ff) by [T0chi](https://github.com/T0chi))
-### CI
+
+</details>
+
+<details>
+<summary>CI</summary>
+
 - Update `nuget.yml` ([#a1810f0](https://github.com/tochiResources/errors/commit/a1810f0) by [T0chi](https://github.com/T0chi))
+
+</details>
+
 
 ## 0.1.10 (October 2026)
 
-### CI
+<details>
+<summary>CI</summary>
+
 - Update `nuget.yml` ([#c1eb959](https://github.com/tochiResources/errors/commit/c1eb959) by [T0chi](https://github.com/T0chi))
+
+</details>
+
 
 ## 0.1.9 (October 2026)
 
-### CI
+<details>
+<summary>CI</summary>
+
 - Update `nuget.yml` ([#a6100d3](https://github.com/tochiResources/errors/commit/a6100d3) by [T0chi](https://github.com/T0chi))
+
+</details>
+
 
 ## 0.1.8 (October 2026)
 
-### Bug fixes
+<details>
+<summary>Bug fixes</summary>
+
 #### Ci
 - Resynced with `dbx sync` to avoid drift ([#1c6f358](https://github.com/tochiResources/errors/commit/1c6f358) by [T0chi](https://github.com/T0chi))
 
+</details>
+
+
 ## 0.1.7 (October 2026)
 
-### Bug fixes
+<details>
+<summary>Bug fixes</summary>
+
 #### Ci
 - Change trigger for `nuget.yml` workflow to `release` ([#582ad2c](https://github.com/tochiResources/errors/commit/582ad2c) by [T0chi](https://github.com/T0chi))
 
+</details>
+
+
 ## 0.1.6 (October 2026)
 
-### CI
+<details>
+<summary>CI</summary>
+
 - Updated workflows ([#b1a1b89](https://github.com/tochiResources/errors/commit/b1a1b89) by [T0chi](https://github.com/T0chi))
+
+</details>
+
 
 ## 0.1.5 (October 2026)
 
-### CI
+<details>
+<summary>CI</summary>
+
 - Added `dev` to `ci.yml`'s push branches ([#ff15308](https://github.com/tochiResources/errors/commit/ff15308) by [T0chi](https://github.com/T0chi))
+
+</details>
+
 
 ## 0.1.4 (October 2026)
 
-### CI
+<details>
+<summary>CI</summary>
+
 - Updated workflows ([#b2e3380](https://github.com/tochiResources/errors/commit/b2e3380) by [T0chi](https://github.com/T0chi))
+
+</details>
+
 
 ## 0.1.3 (October 2026)
 
-### Chores
+<details>
+<summary>Chores</summary>
+
 - Set package to public ([#a8428d3](https://github.com/tochiResources/errors/commit/a8428d3) by [T0chi](https://github.com/T0chi))
+
+</details>
+
 
 ## 0.1.2 (October 2026)
 
-### CI
+<details>
+<summary>CI</summary>
+
 - Updated added `dev` branch ([#4b928a6](https://github.com/tochiResources/errors/commit/4b928a6) by [T0chi](https://github.com/T0chi))
 - Updated changelog branch ([#59a6f69](https://github.com/tochiResources/errors/commit/59a6f69) by [T0chi](https://github.com/T0chi))
 - Updated packaging flow ([#b4f3dbb](https://github.com/tochiResources/errors/commit/b4f3dbb) by [T0chi](https://github.com/T0chi))
-### Chores
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
 - Added `CHANGELOG.md` ([#1b53d03](https://github.com/tochiResources/errors/commit/1b53d03) by [T0chi](https://github.com/T0chi))
 - Code cleanup ([#e914f15](https://github.com/tochiResources/errors/commit/e914f15) by [T0chi](https://github.com/T0chi))
 - Update package.json description ([#edf61d0](https://github.com/tochiResources/errors/commit/edf61d0) by [T0chi](https://github.com/T0chi))
+
 #### Errors
 - Initialize repository ([#e39bad5](https://github.com/tochiResources/errors/commit/e39bad5) by [T0chi](https://github.com/T0chi))
 
+</details>
+
+
 ## 0.1.1 (October 2026)
 
-### CI
-- Updated packaging flow ([#b4f3dbb](https://github.com/tochiResources/errors/commit/b4f3dbb) by T0chi)
-### Chores
-- Code cleanup ([#e914f15](https://github.com/tochiResources/errors/commit/e914f15) by T0chi)
-- Update package.json description ([#edf61d0](https://github.com/tochiResources/errors/commit/edf61d0) by T0chi)
+<details>
+<summary>CI</summary>
+
+- Updated packaging flow ( ([#b4f3dbb](https://github.com/tochiResources/errors/commit/b4f3dbb) by T0chi)
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+- Code cleanup ( ([#e914f15](https://github.com/tochiResources/errors/commit/e914f15) by T0chi)
+- Update package.json description ( ([#edf61d0](https://github.com/tochiResources/errors/commit/edf61d0) by T0chi)
+
 #### Errors
-- Initialize repository ([#e39bad5](https://github.com/tochiResources/errors/commit/e39bad5) by T0chi)
+- Initialize repository ( ([#e39bad5](https://github.com/tochiResources/errors/commit/e39bad5) by T0chi)
+
+</details>
