@@ -26,6 +26,8 @@ export default defineConfig({
                     },
                 },
                 ci: {
+                    // Pin `voidzero-dev/setup-vp` (Dependabot can't edit generated workflows).
+                    tokens: { setupVpVersion: 'v1.23.2' },
                     sync: true,
                     issues: true,
                     ci: {
@@ -202,12 +204,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -223,7 +225,7 @@ jobs:
         run: dotnet pack csharp/TochiRes.Errors.csproj -c Release -o artifacts
 
       - name: Upload package artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nuget-package
           path: artifacts/*
@@ -239,12 +241,12 @@ jobs:
 
     steps:
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
       - name: Download package artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: nuget-package
           path: artifacts
