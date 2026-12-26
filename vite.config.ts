@@ -1,5 +1,5 @@
 import { DEFAULT_FMT_IGNORE_PATTERNS, DEFAULT_LINT_IGNORE_PATTERNS } from '@deltabox/toolchain';
-import { dbx } from '@deltabox/toolchain/vite';
+import { dbx, viteFmt, viteLint } from '@deltabox/toolchain/vite';
 import { defineConfig } from 'vite-plus';
 
 const NUGET_WORKFLOW = ensureNugetReleaseWorkflow();
@@ -22,10 +22,12 @@ export default defineConfig({
                 changelog: {
                     vscode: true,
                     commitlint: {
-                        scopes: ['errors', 'ci', 'release', 'deps'],
+                        scopes: ['errors', 'ci', 'release', 'deps', 'deps-dev'],
                     },
                 },
                 ci: {
+                    // Pin `voidzero-dev/setup-vp` (Dependabot can't edit generated workflows).
+                    tokens: { setupVpVersion: 'v1.23.2' },
                     sync: true,
                     issues: true,
                     ci: {
@@ -43,167 +45,125 @@ export default defineConfig({
                     changelog: {
                         branches: { dev: 'dev' },
                     },
+                    dependabot: {
+                        updates: [
+                            { ecosystem: 'github-actions' },
+                            { ecosystem: 'npm' },
+                            // The C# package (`TochiRes.Errors`).
+                            {
+                                ecosystem: 'nuget',
+                                directory: '/csharp',
+                                // NuGet PRs default to a plain `Bump ...` title, which fails commitlint.
+                                commitMessage: { prefix: 'chore', includeScope: true },
+                            },
+                        ],
+                        groups: {
+                            'version-updates': {
+                                'applies-to': 'version-updates',
+                                patterns: ['*'],
+                            },
+                        },
+                        security: {
+                            vulnerabilities: { severity: 'all' },
+                            pr: { strategy: 'grouped' },
+                            workflow: true,
+                        },
+                    },
                     release: {
                         extra: {
                             permissions: {
                                 contents: 'write',
+                                'pull-requests': 'write',
                                 'id-token': 'write',
                                 actions: 'write',
                             },
                             concurrency: { group: 'release', 'cancel-in-progress': false },
                         },
-                        jobs: {
-                            'create-release-pr': {
-                                name: 'release',
-                                'runs-on': 'ubuntu-latest',
+                        publish: {
+                            npm: {
+                                access: 'public',
+                                provenance: true,
+                                // Use npm trusted publishing instead of an NPM_TOKEN.
+                                tokenSecret: '',
                                 environment: 'release',
-                                steps: [
-                                    {
-                                        name: 'Checkout',
-                                        uses: 'actions/checkout@v4',
-                                        with: {
-                                            'fetch-depth': 0,
-                                            token: '${{ secrets.GITHUB_TOKEN }}',
-                                        },
-                                    },
-                                    {
-                                        name: 'Setup Node',
-                                        uses: 'actions/setup-node@v4',
-                                        with: {
-                                            'node-version': '{{nodeVersion}}',
-                                            'registry-url': 'https://registry.npmjs.org',
-                                        },
-                                    },
-                                    {
-                                        name: 'Enable Corepack',
-                                        run: 'corepack enable\ncorepack prepare {{packageManager}}@{{yarnVersion}} --activate',
-                                    },
-                                    {
-                                        name: 'Install dependencies',
-                                        run: '{{packageManager}} install --immutable',
-                                    },
-                                    { name: 'Build', run: '{{packageManager}} build' },
-                                    {
-                                        name: 'Resolve version + release state',
-                                        id: 'release',
-                                        run: [
-                                            'version="$(node -p "require(\'./package.json\').version")"',
-                                            'echo "version=$version" >> "$GITHUB_OUTPUT"',
-                                            'if git ls-remote --exit-code --tags origin "v$version" >/dev/null 2>&1; then',
-                                            '  echo "Release v$version already exists; skipping."',
-                                            '  echo "skip=true" >> "$GITHUB_OUTPUT"',
-                                            'else',
-                                            '  echo "skip=false" >> "$GITHUB_OUTPUT"',
-                                            'fi',
-                                        ].join('\n'),
-                                    },
-                                    {
-                                        name: 'Extract release notes',
-                                        if: "steps.release.outputs.skip == 'false'",
-                                        run: [
-                                            'last_tag="$(git describe --tags --abbrev=0 2>/dev/null || true)"',
-                                            'if [ -n "$last_tag" ]; then',
-                                            '  last_version="${last_tag#v}"',
-                                            '  notes="$(awk -v v="$last_version" \'/^## / { if ($2 == v) exit; started = 1 } started { print }\' CHANGELOG.md 2>/dev/null || true)"',
-                                            'else',
-                                            '  notes="$(cat CHANGELOG.md 2>/dev/null || true)"',
-                                            'fi',
-                                            '[ -n "$notes" ] || notes="Release v${{ steps.release.outputs.version }}"',
-                                            'printf \'%s\\n\' "$notes" > RELEASE_NOTES.md',
-                                        ].join('\n'),
-                                    },
-                                    {
-                                        name: 'Create the GitHub Release',
-                                        if: "steps.release.outputs.skip == 'false'",
-                                        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' },
-                                        run: [
-                                            'gh release create "v${{ steps.release.outputs.version }}" \\',
-                                            '  --title "v${{ steps.release.outputs.version }}" \\',
-                                            '  --notes-file RELEASE_NOTES.md',
-                                        ].join('\n'),
-                                    },
-                                    {
-                                        name: 'Upgrade npm for trusted publishing',
-                                        if: "steps.release.outputs.skip == 'false'",
-                                        run: 'npm install -g npm@^11.15.1',
-                                    },
-                                    {
-                                        name: 'Publish to npm (fallback: staged)',
-                                        if: "steps.release.outputs.skip == 'false'",
-                                        run: [
-                                            '{{packageManager}} pack --out package.tgz',
-                                            'if npm publish package.tgz --access public; then',
-                                            '  echo "Published to npm."',
-                                            'else',
-                                            '  echo "::warning::Direct publish failed; falling back to a staged publish."',
-                                            '  npm stage publish package.tgz --access public',
-                                            'fi',
-                                        ].join('\n'),
-                                    },
-                                    {
-                                        name: 'Dispatch NuGet publish',
-                                        if: "steps.release.outputs.skip == 'false'",
-                                        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' },
-                                        run: 'gh workflow run nuget.yml --ref "v${{ steps.release.outputs.version }}"',
-                                    },
-                                ],
+                                command: [
+                                    'npm install -g npm@^11.15.1',
+                                    'yarn pack --out package.tgz',
+                                    'if npm publish package.tgz --access public; then',
+                                    '  echo "Published to npm."',
+                                    'else',
+                                    '  echo "::warning::Direct publish failed; falling back to a staged publish."',
+                                    '  npm stage publish package.tgz --access public',
+                                    'fi',
+                                ].join('\n'),
                             },
+                            githubRelease: {
+                                environment: 'release',
+                            },
+                        },
+                        steps: {
+                            job: 'publish',
+                            after: [
+                                {
+                                    name: 'Dispatch NuGet publish',
+                                    env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' },
+                                    run: 'gh workflow run nuget.yml --ref "v${{ steps.release.outputs.version }}"',
+                                },
+                            ],
                         },
                     },
                     custom: {
                         nuget: NUGET_WORKFLOW,
                     },
                 },
-                fmt: {
-                    oxc: {
-                        tabWidth: 4,
-                        ignorePatterns: [
-                            ...DEFAULT_FMT_IGNORE_PATTERNS,
-                            '**/.generated/**',
-                            '**/generated/**',
-                            '*.json',
-                            '**/tsconfig*.json',
-                            '**/CHANGELOG.md',
-                        ],
-                        sortImports: {
-                            groups: [
-                                'builtin',
-                                'external',
-                                ['custom0', 'internal'],
-                                ['parent', 'sibling', 'index'],
-                            ],
-                            internalPattern: ['~/', '@/'],
-                            newlinesBetween: true,
-                            customGroups: [
-                                { groupName: 'custom0', elementNamePattern: ['@tochii/**'] },
-                            ],
-                        },
-                    },
-                },
-                lint: {
-                    oxc: {
-                        ignorePatterns: [
-                            ...DEFAULT_LINT_IGNORE_PATTERNS,
-                            '**/.generated/**',
-                            '**/generated/**',
-                        ],
-                        rules: {
-                            'typescript/no-empty-object-type': 'off',
-                            'typescript/no-useless-empty-export': 'off',
-                            'unicorn/no-static-only-class': 'off',
-                            'no-unused-vars': 'warn',
-                            'no-case-declarations': 'off',
-                            'typescript/no-non-null-assertion': 'off',
-                            'unicorn/prefer-node-protocol': 'off',
-                            'prefer-template': 'off',
-                            'no-return-assign': 'off',
-                            'typescript/no-explicit-any': 'off',
-                        },
-                    },
-                },
             },
         }),
     ],
+    fmt: viteFmt({
+        oxc: {
+            tabWidth: 4,
+            ignorePatterns: [
+                ...DEFAULT_FMT_IGNORE_PATTERNS,
+                '**/.generated/**',
+                '**/generated/**',
+                '*.json',
+                '**/tsconfig*.json',
+                '**/CHANGELOG.md',
+            ],
+            sortImports: {
+                groups: [
+                    'builtin',
+                    'external',
+                    ['custom0', 'internal'],
+                    ['parent', 'sibling', 'index'],
+                ],
+                internalPattern: ['~/', '@/'],
+                newlinesBetween: true,
+                customGroups: [{ groupName: 'custom0', elementNamePattern: ['@tochii/**'] }],
+            },
+        },
+    }),
+    lint: viteLint({
+        oxc: {
+            ignorePatterns: [
+                ...DEFAULT_LINT_IGNORE_PATTERNS,
+                '**/.generated/**',
+                '**/generated/**',
+            ],
+            rules: {
+                'typescript/no-empty-object-type': 'off',
+                'typescript/no-useless-empty-export': 'off',
+                'unicorn/no-static-only-class': 'off',
+                'no-unused-vars': 'warn',
+                'no-case-declarations': 'off',
+                'typescript/no-non-null-assertion': 'off',
+                'unicorn/prefer-node-protocol': 'off',
+                'prefer-template': 'off',
+                'no-return-assign': 'off',
+                'typescript/no-explicit-any': 'off',
+            },
+        },
+    }),
     resolve: { tsconfigPaths: true },
     pack: {
         entry: {
@@ -249,12 +209,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -270,7 +230,7 @@ jobs:
         run: dotnet pack csharp/TochiRes.Errors.csproj -c Release -o artifacts
 
       - name: Upload package artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nuget-package
           path: artifacts/*
@@ -286,12 +246,12 @@ jobs:
 
     steps:
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
       - name: Download package artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: nuget-package
           path: artifacts
