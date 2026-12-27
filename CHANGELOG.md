@@ -1,8 +1,27 @@
 # Changelog
 
-## 0.1.20 (December 2026)
+## 0.1.21 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Chores</summary>
+
+#### Deps-dev
+- Bump `@deltabox/toolchain` to `^3.4.10` ([#c4bea8b](https://github.com/tochiResources/errors/commit/c4bea8b) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+### Package changes
+
+#### Updated
+- `@tochii/errors`
+  - `@deltabox/toolchain` `^3.4.5` → `^3.4.10`
+
+<!-- release:end -->
+
+
+## 0.1.20 (December 2026)
 
 <details>
 <summary>Chores</summary>
@@ -17,9 +36,6 @@
 #### Updated
 - `@tochii/errors`
   - `@deltabox/toolchain` `^3.4.3` → `^3.4.5`
-
-<!-- release:end -->
-
 
 ## 0.1.19 (December 2026)
 
