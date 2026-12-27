@@ -18,6 +18,8 @@ jobs:
     if: "(github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !startsWith(github.event.head_commit.message, 'chore: version packages ') && !startsWith(github.event.head_commit.message, 'release: ')"
     env:
       GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+    outputs:
+      publish: "${{ steps.release_pr.outputs.publish }}"
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -30,20 +32,36 @@ jobs:
           node-version: "22"
           cache: true
       - name: Open release PR
+        id: release_pr
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
         run: |-
           set -euo pipefail
           version="$(node -p "require('./package.json').version")"
           branch="release/$version"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "$version is already versioned on this branch; no release PR needed."
+            if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+              git fetch --quiet origin "$branch"
+              if git merge-base --is-ancestor FETCH_HEAD HEAD; then
+                git push origin --delete "$branch" || true
+              fi
+            fi
+            tag="v$version"
+            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+              echo "$tag is already released; nothing to publish."; exit 0
+            fi
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
             echo "Release PR already open for $version."; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add -A
-          git commit -m "chore: version packages ($version)" || true
+          git commit -m "chore: version packages ($version)"
           git push origin "$branch"
           notes="$(yarn dbx changelog --release-body "$version")"
           [ -n "$notes" ] || notes="Release $version"
@@ -51,7 +69,8 @@ jobs:
   publish:
     name: publish
     runs-on: ubuntu-latest
-    if: "github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'chore: version packages') || contains(github.event.head_commit.message, 'release:')"
+    needs: create-release-pr
+    if: "!cancelled() && needs.create-release-pr.result != 'failure' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'chore: version packages') || contains(github.event.head_commit.message, 'release:') || needs.create-release-pr.outputs.publish == 'true')"
     environment: release
     steps:
       - name: Checkout
@@ -87,10 +106,75 @@ jobs:
         run: |-
           set -euo pipefail
           version="${{ steps.release.outputs.version }}"
-          name="$(node -p "require('./package.json').name")"
-          if npm view "$name@$version" version >/dev/null 2>&1; then
-            echo "$name@$version is already published; skipping."
+          packages="$(mktemp)"
+          DBX_NPM_PACKAGES='root' node > "$packages" <<'DBX_NPM_PACKAGES_JS'
+          const fs = require('fs');
+          const path = require('path');
+          const read = file => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return undefined; } };
+          const root = read('package.json') || {};
+          const mode = process.env.DBX_NPM_PACKAGES || 'root';
+          const patterns = [];
+          const ws = root.workspaces;
+          patterns.push(...(Array.isArray(ws) ? ws : (ws && Array.isArray(ws.packages) ? ws.packages : [])));
+          if (fs.existsSync('pnpm-workspace.yaml')) {
+            let inPackages = false;
+            for (const line of fs.readFileSync('pnpm-workspace.yaml', 'utf8').split(/\r?\n/)) {
+              if (/^\S/.test(line)) { inPackages = /^packages\s*:/.test(line); continue; }
+              const item = inPackages && /^\s*-\s*(['"]?)(.+?)\1\s*(#.*)?$/.exec(line);
+              if (item) patterns.push(item[2]);
+            }
+          }
+          const subdirs = dir => { try { return fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory() && e.name !== 'node_modules' && !e.name.startsWith('.')).map(e => path.posix.join(dir, e.name)); } catch { return []; } };
+          const expand = pattern => {
+            let dirs = ['.'];
+            for (const part of pattern.replace(/^\.\//, '').replace(/\/+$/, '').split('/')) {
+              if (part === '**') {
+                const all = []; const walk = dir => { all.push(dir); subdirs(dir).forEach(walk); }; dirs.forEach(walk); dirs = all;
+              } else if (part.includes('*')) {
+                const re = new RegExp('^' + part.replace(/[.+?^\${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$');
+                dirs = dirs.flatMap(subdirs).filter(dir => re.test(path.posix.basename(dir)));
+              } else {
+                dirs = dirs.map(dir => path.posix.join(dir, part));
+              }
+            }
+            return dirs.map(dir => path.posix.normalize(dir));
+          };
+          const excluded = new Set(patterns.filter(p => p.startsWith('!')).flatMap(p => expand(p.slice(1))));
+          const dirs = ['.', ...patterns.filter(p => !p.startsWith('!')).flatMap(expand)];
+          const names = mode === 'root' || mode === 'all' ? undefined : JSON.parse(mode);
+          const wanted = name => !names || names.some(n => new RegExp('^' + n.replace(/[.+?^\${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$').test(name));
+          const seen = new Set();
+          for (const dir of dirs) {
+            if (seen.has(dir) || excluded.has(dir) || (mode === 'root' && dir !== '.')) continue;
+            seen.add(dir);
+            const pkg = read(path.join(dir, 'package.json'));
+            if (!pkg || pkg.private || !pkg.name || !pkg.version || !wanted(pkg.name)) continue;
+            console.log(dir + '\t' + pkg.name + '\t' + pkg.version);
+          }
+          DBX_NPM_PACKAGES_JS
+          pending=()
+          while IFS=$'\t' read -r pkg_dir pkg_name pkg_version; do
+            if npm view "$pkg_name@$pkg_version" version >/dev/null 2>&1; then
+              echo "$pkg_name@$pkg_version is already published; skipping it."
+            else
+              echo "$pkg_name@$pkg_version will be published."
+              pending+=("$pkg_dir")
+            fi
+          done < "$packages"
+          if [ ! -s "$packages" ]; then
+            echo "::warning::No npm package to publish (private, or no name/version). Set ci.release.publish.npm.workspaces to publish workspaces."
             exit 0
+          fi
+          if [ "${#pending[@]}" -eq 0 ]; then
+            echo "Every npm package is already published; skipping."
+            exit 0
+          fi
+          DBX_NPM_PENDING="$(printf '%s\n' "${pending[@]}")"
+          export DBX_NPM_PENDING
+          if [[ "$version" == *-* ]]; then
+            tag="${version#*-}"; tag="${tag%%.*}"
+          else
+            tag="latest"
           fi
           npm install -g npm@^11.15.1
           yarn pack --out package.tgz
