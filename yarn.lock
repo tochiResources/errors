@@ -270,9 +270,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@deltabox/toolchain@npm:^3.4.10":
-  version: 3.4.10
-  resolution: "@deltabox/toolchain@npm:3.4.10"
+"@deltabox/toolchain@npm:^3.4.12":
+  version: 3.4.12
+  resolution: "@deltabox/toolchain@npm:3.4.12"
   dependencies:
     "@clack/prompts": "npm:^1.8.1"
     glob: "npm:^15.0.3"
@@ -299,7 +299,7 @@ __metadata:
       optional: true
   bin:
     dbx: dist/cli/index.js
-  checksum: 10c0/3302f205077e94c41470eeba3b6b46c7d788138f9e7a1bb9f5f2bff2645d9d2452546dd930a0f5a64dee919e66623e104f1bb522f04015b3e0b8abc92fe7704a
+  checksum: 10c0/b096b23678561e1bc17fa8f8e75e8119d28bea19b06d2a1737978605d169101465a8c2a14285dd7d5e046c97bd08da6e5f54d951961a5a6352b73ca7b19a519a
   languageName: node
   linkType: hard
 
@@ -857,7 +857,7 @@ __metadata:
   dependencies:
     "@commitlint/cli": "npm:^21.2.2"
     "@commitlint/config-conventional": "npm:^21.2.2"
-    "@deltabox/toolchain": "npm:^3.4.10"
+    "@deltabox/toolchain": "npm:^3.4.12"
     "@types/node": "catalog:"
     "@typescript/native-preview": "catalog:"
     tsx: "catalog:"
